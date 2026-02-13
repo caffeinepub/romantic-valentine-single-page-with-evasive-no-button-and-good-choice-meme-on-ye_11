@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1.5rem;
+        --background: 0.98 0.02 350;
+        --foreground: 0.25 0.05 350;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.05 350;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.05 350;
+        --primary: 0.65 0.25 350;
+        --primary-foreground: 1 0 0;
+        --secondary: 0.95 0.02 350;
+        --secondary-foreground: 0.25 0.05 350;
+        --muted: 0.95 0.02 350;
+        --muted-foreground: 0.55 0.05 350;
+        --accent: 0.95 0.02 350;
+        --accent-foreground: 0.25 0.05 350;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.90 0.02 350;
+        --input: 0.90 0.02 350;
+        --ring: 0.65 0.25 350;
+        --chart-1: 0.65 0.25 350;
+        --chart-2: 0.75 0.20 340;
+        --chart-3: 0.70 0.22 355;
+        --chart-4: 0.80 0.18 345;
+        --chart-5: 0.68 0.23 352;
+        --sidebar: 0.98 0.02 350;
+        --sidebar-foreground: 0.25 0.05 350;
+        --sidebar-primary: 0.65 0.25 350;
+        --sidebar-primary-foreground: 1 0 0;
+        --sidebar-accent: 0.95 0.02 350;
+        --sidebar-accent-foreground: 0.25 0.05 350;
+        --sidebar-border: 0.90 0.02 350;
+        --sidebar-ring: 0.65 0.25 350;
+        
+        /* Custom romantic colors */
+        --romantic-pink: 0.65 0.25 350;
+        --romantic-dark: 0.25 0.05 350;
+        --romantic-light: 0.98 0.02 350;
+    }
+
+    .dark {
+        --background: 0.15 0.02 350;
+        --foreground: 0.98 0.02 350;
+        --card: 0.20 0.03 350;
+        --card-foreground: 0.98 0.02 350;
+        --popover: 0.25 0.03 350;
+        --popover-foreground: 0.98 0.02 350;
+        --primary: 0.75 0.22 350;
+        --primary-foreground: 0.15 0.02 350;
+        --secondary: 0.25 0.03 350;
+        --secondary-foreground: 0.98 0.02 350;
+        --muted: 0.25 0.03 350;
+        --muted-foreground: 0.70 0.05 350;
+        --accent: 0.35 0.05 350;
+        --accent-foreground: 0.98 0.02 350;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.15 0.02 350;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.55 0.15 350;
+        --chart-1: 0.75 0.22 350;
+        --chart-2: 0.70 0.20 340;
+        --chart-3: 0.68 0.23 355;
+        --chart-4: 0.78 0.18 345;
+        --chart-5: 0.72 0.21 352;
+        --sidebar: 0.20 0.03 350;
+        --sidebar-foreground: 0.98 0.02 350;
+        --sidebar-primary: 0.75 0.22 350;
+        --sidebar-primary-foreground: 0.98 0.02 350;
+        --sidebar-accent: 0.25 0.03 350;
+        --sidebar-accent-foreground: 0.98 0.02 350;
+        --sidebar-border: 1 0 0 / 10%;
+        --sidebar-ring: 0.45 0.10 350;
+        
+        /* Custom romantic colors for dark mode */
+        --romantic-pink: 0.75 0.22 350;
+        --romantic-dark: 0.98 0.02 350;
+        --romantic-light: 0.15 0.02 350;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+}
+
+@layer utilities {
+    .hearts-bg {
+        background-color: oklch(var(--romantic-light));
+        background-image: url('/assets/generated/hearts-pattern-bg.dim_1600x1600.png');
+        background-size: 800px 800px;
+        background-repeat: repeat;
+        background-position: center;
+    }
+    
+    .text-romantic-pink {
+        color: oklch(var(--romantic-pink));
+    }
+    
+    .text-romantic-dark {
+        color: oklch(var(--romantic-dark));
+    }
+    
+    .bg-romantic-pink {
+        background-color: oklch(var(--romantic-pink));
+    }
+    
+    .bg-romantic-light {
+        background-color: oklch(var(--romantic-light));
+    }
+    
+    .border-romantic-pink {
+        border-color: oklch(var(--romantic-pink));
+    }
+    
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in {
+        animation: fade-in 0.8s ease-out;
+    }
+}

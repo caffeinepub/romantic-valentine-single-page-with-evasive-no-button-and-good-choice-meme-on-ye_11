@@ -1,0 +1,107 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine single-page with evasive No button and Good choice confirmation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Render a single Valentine-themed screen with the question and exactly two options (Yes/No).",
+      "acceptanceCriteria": [
+        "The page displays one prominent question: “Will you be my Valentine?”",
+        "Two clearly labeled buttons are present: “Yes” and “No”.",
+        "No other primary flows, pages, or navigation are introduced."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page React UI containing the question “Will you be my Valentine?” and exactly two buttons labeled “Yes” and “No”, with no additional navigation or pages."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the single Valentine page via App (keep the app single-screen with no routing/navigation added)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make the “No” button evade hover on desktop and evade press/tap on touch devices before a click can register.",
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto the “No” button causes it to relocate away from the cursor before it can be clicked.",
+        "On iPad/touch, attempting to press/tap “No” triggers the same evasive relocation behavior and does not proceed as a successful click.",
+        "The “Yes” button remains stable and clickable at all times."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement evasive behavior for the “No” button (e.g., reposition within a bounded container) triggered by hover/mouse-enter for desktop and pointer/touch start for iPad/touch, preventing a successful click while keeping the “Yes” button stable and always clickable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On “Yes” click, switch to a romantic confirmation view showing a meme image and the exact text “Good choice”.",
+      "acceptanceCriteria": [
+        "Clicking “Yes” changes the UI state to a confirmation view.",
+        "The confirmation view includes the exact visible text: “Good choice”.",
+        "A meme-style image is displayed in the confirmation view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add UI state so clicking “Yes” replaces/overlays the question UI with a confirmation view that renders the exact text “Good choice” and displays the static image at frontend/public/assets/generated/good-choice-meme.dim_800x800.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a responsive romantic pink/white theme with a centered layout optimized for iPad Chrome portrait/landscape.",
+      "acceptanceCriteria": [
+        "The primary palette is pink and white with a romantic look and consistent styling.",
+        "The UI is responsive and remains usable and visually centered on common iPad viewport sizes in portrait and landscape.",
+        "Text remains readable and buttons remain comfortably tappable on iPad (no cramped layout)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global Tailwind entry styles and apply a romantic pink/white theme baseline (typography, background defaults) and wire in the hearts background image (frontend/public/assets/generated/hearts-pattern-bg.dim_1600x1600.png) via a reusable class or base styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Use Tailwind layout primitives to keep the content centered, responsive, and comfortably tappable on iPad in portrait/landscape; apply romantic pink/white styling to text and buttons consistent with the global theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add the required generated images as static frontend assets and reference them directly from the UI.",
+      "acceptanceCriteria": [
+        "Generated image files exist under frontend/public/assets/generated with the specified filenames.",
+        "The confirmation view renders the generated meme image via a static asset path.",
+        "No backend endpoints are added for serving images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/good-choice-meme.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated static meme image asset file at frontend/public/assets/generated/good-choice-meme.dim_800x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/hearts-pattern-bg.dim_1600x1600.png",
+          "operation": "create",
+          "description": "Add the generated static background pattern asset file at frontend/public/assets/generated/hearts-pattern-bg.dim_1600x1600.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Reference the generated images directly from the frontend: use frontend/public/assets/generated/good-choice-meme.dim_800x800.png in the confirmation view and apply frontend/public/assets/generated/hearts-pattern-bg.dim_1600x1600.png as the page background without routing images through the backend."
+        }
+      ]
+    }
+  ]
+}

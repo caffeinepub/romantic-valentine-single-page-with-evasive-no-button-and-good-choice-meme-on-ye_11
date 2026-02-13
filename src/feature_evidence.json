@@ -1,0 +1,97 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-simple-valentine-themed-page-that-asks-the-user-will-you-be-my-valentine-and-presents-exactly-two-options-yes-and-no",
+      "featureTitle": "Create a single, simple Valentine-themed page that asks the user: “Will you be my Valentine?” and presents exactly two options: “Yes” and “No”.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-interactive-behavior-so-that-when-the-pointer-hovers-over-the-no-button-the-button-moves-to-a-new-position-in-a-way-that-prevents-the-user-from-clicking-it-additionally-on-touch-devices-ipad-attempting-to-tap-press-no-should-also-cause-it-to-move-away-before-a-click-is-registered",
+      "featureTitle": "Implement interactive behavior so that when the pointer hovers over the “No” button, the button moves to a new position in a way that prevents the user from clicking it; additionally, on touch devices (iPad), attempting to tap/press “No” should also cause it to move away before a click is registered.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-yes-replace-or-overlay-the-question-ui-with-a-romantic-confirmation-view-that-displays-a-meme-style-image-and-the-exact-text-good-choice",
+      "featureTitle": "When the user clicks “Yes”, replace (or overlay) the question UI with a romantic confirmation view that displays a meme-style image and the exact text: “Good choice”.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-romantic-visual-theme-using-a-pink-and-white-color-scheme-across-the-page-background-typography-buttons-spacing-and-ensure-the-layout-is-responsive-and-looks-good-on-ipad-chrome-in-both-portrait-and-landscape",
+      "featureTitle": "Apply a romantic visual theme using a pink and white color scheme across the page (background, typography, buttons, spacing) and ensure the layout is responsive and looks good on iPad Chrome in both portrait and landscape.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-generated-images-as-static-assets-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend-without-routing-images-through-the-backend",
+      "featureTitle": "Add required generated images as static assets under frontend/public/assets/generated and reference them directly from the frontend without routing images through the backend.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "kind": "build_request",
+  "title": "Romantic Valentine single-page with evasive “No” button and “Good choice” meme on Yes",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single, simple Valentine-themed page that asks the user: “Will you be my Valentine?” and presents exactly two options: “Yes” and “No”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an interactive web page as a surprise for my girlfriend... have only one purpose: to ask her to be my Valentine. There should be two options: Yes or No."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page displays one prominent question: “Will you be my Valentine?”",
+        "Two clearly labeled buttons are present: “Yes” and “No”.",
+        "No other primary flows, pages, or navigation are introduced."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement interactive behavior so that when the pointer hovers over the “No” button, the button moves to a new position in a way that prevents the user from clicking it; additionally, on touch devices (iPad), attempting to tap/press “No” should also cause it to move away before a click is registered.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she hovers her cursor over No, it should move away so she cannot click it, forcing her to click only on Yes.",
+          "... run it on my iPad using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto the “No” button causes it to relocate away from the cursor before it can be clicked.",
+        "On iPad/touch, attempting to press/tap “No” triggers the same evasive relocation behavior and does not proceed as a successful click.",
+        "The “Yes” button remains stable and clickable at all times."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "When the user clicks “Yes”, replace (or overlay) the question UI with a romantic confirmation view that displays a meme-style image and the exact text: “Good choice”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image telling her \"Good choice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking “Yes” changes the UI state to a confirmation view.",
+        "The confirmation view includes the exact visible text: “Good choice”.",
+        "A meme-style image is displayed in the confirmation view."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a romantic visual theme using a pink and white color scheme across the page (background, typography, buttons, spacing) and ensure the layout is responsive and looks good on iPad Chrome in both portrait and landscape.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The page should be themed romantically with a pink and white color scheme",
+          "... easily run it on my iPad using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The primary palette is pink and white with a romantic look and consistent styling.",
+        "The UI is responsive and remains usable and visually centered on common iPad viewport sizes in portrait and landscape.",
+        "Text remains readable and buttons remain comfortably tappable on iPad (no cramped layout)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add required generated images as static assets under frontend/public/assets/generated and reference them directly from the frontend without routing images through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "show her a meme image telling her \"Good choice\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated image files exist under frontend/public/assets/generated with the specified filenames.",
+        "The confirmation view renders the generated meme image via a static asset path.",
+        "No backend endpoints are added for serving images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Frontend must be implemented in the existing React + TypeScript + Tailwind (Shadcn) template; do not request plain standalone HTML/CSS/JS files outside the existing frontend.",
+    "Do not edit files under frontend/src/components/ui or any other immutable paths listed in SYSTEM_CONTEXT; compose them instead if needed.",
+    "Do not add additional backend services; backend changes are not required for this feature."
+  ],
+  "nonGoals": [
+    "User accounts, authentication, or Internet Identity integration.",
+    "Storing responses on-chain or persisting any data.",
+    "Multiple pages, routing, or a broader Valentine “app” beyond the single question flow."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Meme-style romantic confirmation image with the words “Good choice” (good-choice-meme.dim_800x800.png)",
+      "Seamless romantic background pattern with hearts in pink/white tones (hearts-pattern-bg.dim_1600x1600.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

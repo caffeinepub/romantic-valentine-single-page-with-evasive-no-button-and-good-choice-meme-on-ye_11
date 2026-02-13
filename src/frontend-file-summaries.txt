@@ -1,0 +1,5 @@
+{
+  "frontend/src/App.tsx": "Single-page Valentine's Day interactive component with evasive \"No\" button that moves on hover/touch and displays a romantic confirmation with meme image when \"Yes\" is clicked.",
+  "frontend/src/index.css": "Global styles with romantic pink/white OKLCH color system, hearts background pattern, and custom animations for fade-in effects.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic color tokens (pink, dark, light), custom border radius values, and fade-in animation keyframes."
+}
